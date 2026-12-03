@@ -1,0 +1,501 @@
+
+.settings-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 25px;
+  box-sizing: border-box;
+  background: var(--page-bg);
+  color: var(--text-main);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* =================================
+   GLOBAL SETTINGS THEME
+================================= */
+
+.settings-page {
+  background: var(--page-bg);
+  color: var(--text-main);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.settings-heading h1,
+.account-info h2,
+.preferences-card h2,
+.quick-access-card h2,
+.about-card h2,
+.preference-info h3,
+.about-card h3 {
+  color: var(--text-main);
+}
+
+.settings-heading p,
+.account-info p,
+.preferences-card > p,
+.preference-info p,
+.about-description {
+  color: var(--text-muted);
+}
+
+.account-card,
+.preferences-card,
+.quick-access-card,
+.about-card {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+  color: var(--text-main);
+}
+
+.account-card {
+  background: var(--soft-bg);
+}
+
+.preference-row {
+  border-color: var(--border-color);
+}
+
+.preference-row select {
+  background: var(--input-bg);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+/* QUICK ACCESS BUTTONS */
+
+.quick-item {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  font-family: inherit;
+  padding: 8px;
+  border-radius: 14px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.quick-item:hover {
+  background: var(--soft-bg);
+  transform: translateY(-3px);
+}
+
+.quick-item p {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.quick-item span {
+  color: var(--text-main);
+}
+
+/* ABOUT LINKS */
+
+.about-links button {
+  background: transparent;
+  color: var(--text-main);
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.about-links button:hover {
+  color: #0875ff;
+}
+
+/* THEME SWITCH */
+
+.toggle-switch {
+  flex-shrink: 0;
+}
+
+.toggle-switch:focus-visible,
+.quick-item:focus-visible,
+.about-links button:focus-visible {
+  outline: 3px solid #0875ff;
+  outline-offset: 3px;
+}
+
+/* DARK MODE */
+
+html[data-theme="dark"] .settings-page {
+  background: var(--page-bg);
+  color: white;
+}
+
+html[data-theme="dark"] .settings-heading h1,
+html[data-theme="dark"] .account-info h2,
+html[data-theme="dark"] .preferences-card h2,
+html[data-theme="dark"] .quick-access-card h2,
+html[data-theme="dark"] .about-card h2,
+html[data-theme="dark"] .preference-info h3,
+html[data-theme="dark"] .about-card h3,
+html[data-theme="dark"] .quick-item p,
+html[data-theme="dark"] .quick-item span,
+html[data-theme="dark"] .about-links button {
+  color: white;
+}
+
+html[data-theme="dark"] .settings-heading p,
+html[data-theme="dark"] .account-info p,
+html[data-theme="dark"] .preferences-card > p,
+html[data-theme="dark"] .preference-info p,
+html[data-theme="dark"] .about-description {
+  color: #c0c9df;
+}
+
+html[data-theme="dark"] .account-card,
+html[data-theme="dark"] .preferences-card,
+html[data-theme="dark"] .quick-access-card,
+html[data-theme="dark"] .about-card {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .preference-row {
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .preference-row select {
+  background: var(--input-bg);
+  color: white;
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .quick-item:hover {
+  background: #293657;
+}
+
+html[data-theme="dark"] .signin-notice {
+  background: #293657;
+  border-color: #34415f;
+  color: white;
+}
+
+html[data-theme="dark"] .create-btn {
+  background: #293657;
+  color: white;
+  border-color: #526184;
+}
+
+html[data-theme="dark"] .about-links {
+  border-color: var(--border-color);
+}
+
+.settings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.settings-heading h1 {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.settings-heading p {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.signin-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  background: var(--soft-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  color: #1762ce;
+  font-weight: 600;
+}
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 22px;
+}
+
+.settings-left,
+.settings-right {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.account-card,
+.preferences-card,
+.quick-access-card,
+.about-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 25px;
+  color: var(--text-main);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.account-card {
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: var(--soft-bg);
+}
+
+.account-icon {
+  width: 130px;
+  height: 130px;
+  min-width: 130px;
+  border-radius: 50%;
+  background: var(--input-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 65px;
+}
+
+.account-info h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.account-info p {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.account-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.account-buttons button {
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signin-btn {
+  background: linear-gradient(90deg, #0865ed, #2454ee);
+  color: white;
+  border: none;
+}
+
+.create-btn {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.preferences-card h2,
+.quick-access-card h2,
+.about-card h2 {
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.preferences-card > p {
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.preference-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.preference-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.preference-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.preference-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background: var(--soft-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 23px;
+}
+
+.preference-info h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.preference-info p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.theme-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.toggle-switch {
+  width: 65px;
+  height: 35px;
+  min-width: 65px;
+  border: none;
+  border-radius: 30px;
+  background: #c7cce0;
+  padding: 4px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.toggle-switch span {
+  display: block;
+  width: 27px;
+  height: 27px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.toggle-switch.active {
+  background: #0865ed;
+}
+
+.toggle-switch.active span {
+  transform: translateX(30px);
+}
+
+.preference-row select {
+  padding: 12px 18px;
+  border-radius: 25px;
+  border: 1px solid var(--border-color);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.quick-item {
+  text-align: center;
+}
+
+.quick-item span {
+  width: 80px;
+  height: 80px;
+  margin: auto;
+  border-radius: 20px;
+  background: var(--soft-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 35px;
+}
+
+.quick-item p {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.about-card {
+  text-align: center;
+}
+
+.about-card h2 {
+  text-align: left;
+}
+
+.about-tagline,
+.about-description {
+  color: var(--text-muted);
+  margin: 12px 0;
+}
+
+.about-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+  margin: 15px auto;
+}
+
+.about-card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.about-links {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  border-top: 1px solid var(--border-color);
+  padding-top: 20px;
+  margin-top: 20px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .settings-page {
+    padding: 12px;
+  }
+
+  .settings-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .settings-heading h1 {
+    font-size: 30px;
+  }
+
+  .account-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quick-access-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 25px;
+  }
+
+  .preference-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .about-links {
+    flex-wrap: wrap;
+  }
+}

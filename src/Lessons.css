@@ -1,0 +1,72 @@
+
+.lessons-page {
+  width: 100%;
+  min-height: 80vh;
+  padding: 25px;
+  color: #111936;
+}
+
+.lessons-header {
+  margin-bottom: 35px;
+}
+
+.lessons-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.lessons-header p {
+  color: #777;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.lessons-empty {
+  min-height: 400px;
+  background: white;
+  border: 1px solid #e0e3ef;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+}
+
+.lessons-icon {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #eee8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.lessons-empty h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.lessons-empty p {
+  max-width: 450px;
+  color: #777;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .lessons-page {
+    padding: 12px;
+  }
+
+  .lessons-header h1 {
+    font-size: 25px;
+  }
+
+  .lessons-empty h2 {
+    font-size: 20px;
+  }
+}

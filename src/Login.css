@@ -1,0 +1,869 @@
+
+/* 1. GLOBAL VARIABLES */
+
+:root {
+  --bg: #050818;
+  --blue: #1a6bff;
+  --violet: #8b3dff;
+  --mute: #9aa3c7;
+  --line: rgba(130, 150, 255, 0.28);
+
+  --head: "Plus Jakarta Sans", system-ui, sans-serif;
+  --body: "Inter", system-ui, sans-serif;
+
+  --pad: clamp(0.75rem, 2.6vh, 2rem);
+}
+
+/* 2. BASIC RESET */
+
+.login-page,
+.login-page * {
+  box-sizing: border-box;
+}
+
+.login-page {
+  min-height: 100vh;
+  margin: 0;
+  color: #fff;
+  font-family: var(--body);
+  overflow-x: hidden;
+
+  background:
+    radial-gradient(
+      60% 50% at 30% 75%,
+      rgba(26, 80, 255, 0.35),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 40% at 100% 100%,
+      rgba(139, 61, 255, 0.3),
+      transparent 70%
+    ),
+    linear-gradient(
+      rgba(80, 110, 255, 0.07) 1px,
+      transparent 1px
+    ) 0 0 / 48px 48px,
+    linear-gradient(
+      90deg,
+      rgba(80, 110, 255, 0.07) 1px,
+      transparent 1px
+    ) 0 0 / 48px 48px,
+    var(--bg);
+}
+
+.login-page button,
+.login-page input {
+  font: inherit;
+  color: inherit;
+}
+
+.login-page button {
+  cursor: pointer;
+}
+
+.login-page :focus-visible {
+  outline: 2px solid #6ea0ff;
+  outline-offset: 2px;
+}
+
+.login-page [hidden] {
+  display: none !important;
+}
+
+/* 3. HIDDEN ACCESSIBILITY TEXT */
+
+.login-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* 4. LOGO AND BRAND */
+
+.login-page .brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.login-page .brand__mark {
+  width: 1.5em;
+  height: 1.5em;
+  flex: none;
+  object-fit: contain;
+  display: block;
+}
+
+.modo-logo {
+  width: 500px;
+  height: 500px;
+  object-fit: contain;
+  max-width: none;
+  margin-left: 4cm;
+}
+
+/* 5. MAIN PAGE LAYOUT */
+
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1rem;
+  align-items: start;
+}
+
+/* 6. LEFT HERO SECTION */
+
+.login-page .hero {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  text-align: center;
+}
+
+.login-page .hero__brand {
+  margin-bottom: 0.9rem;
+}
+
+.login-page .hl {
+  margin: 0;
+  font-family: var(--head);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.9rem, 8.4vw, 3.6rem);
+}
+
+.login-page .hl__stage {
+  display: block;
+  position: relative;
+  height: 2.1em;
+  overflow: hidden;
+  text-align: inherit;
+}
+
+.login-page .hl__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+
+  white-space: nowrap;
+  transform: translateY(105%);
+  opacity: 0;
+
+  transition:
+    transform 0.7s cubic-bezier(0.7, 0, 0.2, 1),
+    opacity 0.7s;
+}
+
+.login-page .hl__line.is-active {
+  transform: none;
+  opacity: 1;
+}
+
+.login-page .hl__line.is-prev {
+  transform: translateY(-105%);
+}
+
+.login-page .hl__line em {
+  font-style: normal;
+  color: var(--blue);
+}
+
+.login-page .sub {
+  margin: 0.8rem 0 0.6rem;
+  font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+  color: #e8ecff;
+}
+
+.login-page .bar {
+  width: 90px;
+  height: 4px;
+  border-radius: 4px;
+  margin-inline: auto;
+
+  background: linear-gradient(
+    90deg,
+    var(--blue),
+    var(--violet)
+  );
+}
+
+/* 7. ANIMATION ARTWORk  */
+
+.login-page .stage {
+  margin-top: 1rem;
+}
+
+.login-page .art {
+  position: relative;
+  width: min(100%, 520px);
+  aspect-ratio: 5 / 4;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.login-page .rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  fill: none;
+  stroke: #3d7dff;
+  stroke-width: 0.35;
+
+  filter: drop-shadow(0 0 4px #2a6bff);
+  opacity: 0.8;
+}
+
+.login-page .platform {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 2%;
+  height: 13%;
+
+  border-radius: 50%;
+  border: 1px solid rgba(140, 170, 255, 0.5);
+
+  background: radial-gradient(
+    closest-side,
+    rgba(80, 140, 255, 0.8),
+    rgba(60, 40, 200, 0.25) 70%,
+    transparent
+  );
+
+  box-shadow: 0 0 40px rgba(70, 120, 255, 0.5);
+}
+
+.login-page .hero-m {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+.login-page .m-float {
+  width: 66%;
+  margin-top: -9%;
+
+  animation: loginHover 6s ease-in-out infinite;
+
+  filter: drop-shadow(
+    0 0 24px rgba(40, 110, 255, 0.7)
+  );
+}
+
+.login-page .m-float img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+}
+
+@keyframes loginHover {
+  0%, 100% {
+    transform: translateY(-5%) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(5%) rotate(2deg);
+  }
+}
+
+/* 8. FLOATING ORBIT ICONS */
+
+.login-page .orbits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.login-page .orb {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+
+  animation: loginOx var(--t)
+    cubic-bezier(0.37, 0, 0.63, 1)
+    infinite alternate;
+
+  animation-delay: var(--d);
+}
+
+.login-page .orb > span {
+  display: block;
+
+  animation: loginOy var(--t)
+    cubic-bezier(0.37, 0, 0.63, 1)
+    infinite alternate;
+
+  animation-delay: calc(var(--d) - var(--t) / 2);
+}
+
+@keyframes loginOx {
+  from {
+    transform: translateX(
+      calc(var(--rx) * -1cqw)
+    );
+  }
+
+  to {
+    transform: translateX(
+      calc(var(--rx) * 1cqw)
+    );
+  }
+}
+
+@keyframes loginOy {
+  from {
+    transform: translateY(
+      calc(var(--ry) * -1cqw)
+    );
+  }
+
+  to {
+    transform: translateY(
+      calc(var(--ry) * 1cqw)
+    );
+  }
+}
+
+/* 9. FLOATING ICON TILES */
+
+.login-page .tile {
+  display: grid;
+  place-items: center;
+
+  width: 11cqw;
+  height: 11cqw;
+
+  margin: -5.5cqw 0 0 -5.5cqw;
+
+  border-radius: 22%;
+  color: #6f8cff;
+
+  background: rgba(40, 60, 170, 0.4);
+  border: 1px solid var(--line);
+
+  backdrop-filter: blur(6px);
+
+  box-shadow: 0 0 18px rgba(50, 90, 255, 0.35);
+
+  animation: loginBob 5s ease-in-out infinite;
+}
+
+.login-page .tile .i {
+  width: 55%;
+  height: 55%;
+}
+
+.login-page .i {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.login-page .tile.gem {
+  width: 3cqw;
+  height: 3cqw;
+
+  margin: -1.5cqw 0 0 -1.5cqw;
+
+  border-radius: 18%;
+  background: #3f6cff;
+  box-shadow: 0 0 12px #3f6cff;
+}
+
+.login-page .tile.gem.g2 {
+  background: #8b3dff;
+  box-shadow: 0 0 12px #8b3dff;
+}
+
+@keyframes loginBob {
+  0%, 100% {
+    translate: 0 -4%;
+  }
+
+  50% {
+    translate: 0 4%;
+  }
+}
+
+/* 10. BOTTOM TAGLINE */
+
+.login-page .tagline {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 0.6rem 1.4rem;
+
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+
+  color: #cfd6ff;
+}
+
+.login-page .tagline li {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.login-page .tagline li:not(:last-child)::after {
+  content: "";
+
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: var(--blue);
+  box-shadow: 0 0 8px var(--blue);
+}
+
+/* 11. LOGIN AND SIGNUP CARD */
+
+.login-page .auth {
+  perspective: 1600px;
+  width: min(100%, 520px);
+  justify-self: center;
+}
+
+.login-page .flip {
+  display: grid;
+
+  transform-style: preserve-3d;
+
+  transition: transform 0.8s
+    cubic-bezier(0.6, 0.05, 0.2, 1);
+}
+
+.login-page .flip.is-login {
+  transform: rotateY(180deg);
+}
+
+.login-page .face {
+  grid-area: 1 / 1;
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+
+  text-align: center;
+  border-radius: 28px;
+
+  padding:
+    clamp(1rem, 3vh, 2.2rem)
+    clamp(1.1rem, 3vw, 2.2rem);
+
+  max-height: calc(100dvh - 2 * var(--pad));
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  background: linear-gradient(
+    160deg,
+    rgba(18, 26, 70, 0.85),
+    rgba(8, 12, 38, 0.92)
+  );
+
+  border: 1.5px solid rgba(70, 110, 255, 0.7);
+
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 0 40px rgba(60, 100, 255, 0.35),
+    0 0 80px rgba(139, 61, 255, 0.2),
+    inset 0 0 30px rgba(60, 90, 255, 0.1);
+}
+
+.login-page .face::-webkit-scrollbar {
+  display: none;
+}
+
+.login-page .face--back {
+  transform: rotateY(180deg);
+}
+
+.login-page .face .brand {
+  font-size: clamp(1.25rem, 3.6vh, 1.7rem);
+}
+
+.login-page h2 {
+  font-family: var(--head);
+  font-weight: 700;
+
+  font-size: clamp(1.3rem, 3.6vh, 1.9rem);
+
+  margin:
+    clamp(0.5rem, 1.8vh, 1.1rem)
+    0
+    0.3rem;
+}
+
+.login-page .lede {
+  color: #c3c9e6;
+
+  font-size: clamp(0.82rem, 1.9vh, 0.95rem);
+
+  margin:
+    0 0 clamp(0.7rem, 2.2vh, 1.4rem);
+}
+
+/* 12. FORMS AND INPUT FIELDS */
+
+.login-page .form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: clamp(0.45rem, 1.3vh, 0.8rem);
+
+  text-align: left;
+}
+
+.login-page .input {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+
+  height: clamp(40px, 6.2vh, 52px);
+
+  padding: 0 1rem;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: rgba(5, 8, 30, 0.5);
+
+  color: #cdd5ff;
+}
+
+.login-page .input:focus-within {
+  border-color: #5f8bff;
+
+  box-shadow: 0 0 0 3px
+    rgba(60, 110, 255, 0.25);
+}
+
+.login-page .input.has-error {
+  border-color: #ff6b81;
+}
+
+.login-page .sep {
+  width: 1px;
+  height: 60%;
+  background: var(--line);
+}
+
+.login-page .input input {
+  flex: 1;
+  min-width: 0;
+
+  background: none;
+  border: 0;
+  outline: 0;
+
+  color: #fff;
+}
+
+.login-page .input input::placeholder {
+  color: var(--mute);
+}
+
+/* 13. PASSWORD VISIBILITY BUTTON */
+
+.login-page .eye {
+  background: none;
+  border: 0;
+
+  cursor: pointer;
+
+  color: var(--mute);
+
+  display: grid;
+  padding: 0.25rem;
+
+  border-radius: 6px;
+}
+
+/* 14. ERROR MESSAGES */
+
+.login-page .err {
+  color: #ff8a9a;
+  font-size: 0.8rem;
+  margin: 0.25rem 0.2rem 0;
+}
+
+.login-page .err--form {
+  text-align: center;
+  margin: 0;
+}
+
+/* 15. BUTTONS */
+
+.login-page .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+
+  height: clamp(42px, 6.6vh, 54px);
+
+  border-radius: 12px;
+
+  font-weight: 600;
+  font-size: 1rem;
+
+  cursor: pointer;
+  width: 100%;
+}
+
+.login-page .btn--primary {
+  border: 0;
+
+  background: linear-gradient(
+    90deg,
+    var(--blue),
+    var(--violet)
+  );
+
+  box-shadow: 0 8px 24px
+    rgba(60, 80, 255, 0.35);
+}
+
+.login-page .btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+.login-page .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* 16. DIVIDER AND GOOGLE BUTTON */
+
+.login-page .or {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  color: var(--mute);
+  font-size: 0.8rem;
+}
+
+.login-page .or::before,
+.login-page .or::after {
+  content: "";
+
+  flex: 1;
+  height: 1px;
+
+  background: var(--line);
+}
+
+/* 17. SWITCH BETWEEN LOGIN AND SIGNUP */
+
+.login-page .switch {
+  text-align: center;
+  color: #d5daf2;
+
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+}
+
+.login-page .switch button,
+.login-page .forgot button {
+  background: none;
+  border: 0;
+
+  color: #3d8bff;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* 18. REMEMBER ME AND FORGOT PASSWORD */
+
+.login-page .forgot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  font-size: 0.88rem;
+}
+
+.login-page .remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  color: #c3c9e6;
+  cursor: pointer;
+}
+
+.login-page .remember input {
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+}
+
+/* 19. DESKTOP RESPONSIVENESS */
+
+@media (min-width: 1024px) {
+
+  .login-page {
+    height: 100dvh;
+    min-height: 520px;
+
+    padding:
+      var(--pad)
+      clamp(1.5rem, 3.5vw, 4rem);
+
+    gap: clamp(1.5rem, 3vw, 4rem);
+
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(360px, 1fr);
+
+    grid-template-rows: minmax(0, 1fr);
+
+    align-items: center;
+  }
+
+  .login-page .hero {
+    height: 100%;
+    min-height: 0;
+    text-align: left;
+  }
+
+  .login-page .hero__brand {
+    justify-content: flex-start;
+
+    margin-bottom:
+      clamp(0.3rem, 1.6vh, 1rem);
+
+    font-size: clamp(1.3rem, 3.6vh, 1.7rem);
+  }
+
+  .login-page .hl {
+    font-size:
+      clamp(2rem, min(4vw, 7.6vh), 4.6rem);
+  }
+
+  .login-page .sub {
+    margin:
+      clamp(0.4rem, 1.6vh, 0.9rem)
+      0
+      clamp(0.3rem, 1.2vh, 0.6rem);
+
+    font-size:
+      clamp(0.95rem, min(1.5vw, 2.8vh), 1.3rem);
+  }
+
+  .login-page .bar {
+    margin-inline: 0;
+  }
+
+  .login-page .stage {
+    flex: 1;
+    min-height: 0;
+
+    margin: 0;
+
+    container-type: size;
+
+    display: grid;
+    place-items: center;
+  }
+
+  .login-page .art {
+    width: min(100cqw, 125cqh);
+  }
+
+  .login-page .tagline {
+    margin-top: 0;
+
+    padding-top:
+      clamp(0.3rem, 1.2vh, 0.8rem);
+
+    flex-wrap: nowrap;
+
+    gap: clamp(0.8rem, 2vw, 2.5rem);
+
+    font-size:
+      clamp(0.62rem, 1.5vh, 0.8rem);
+  }
+
+  .login-page .tagline li {
+    gap: clamp(0.8rem, 2vw, 2.5rem);
+  }
+
+  .login-page .auth {
+    max-height: 100%;
+  }
+}
+
+/* 20. SMALL SCREEN RESPONSIVENESS */
+
+@media (max-width: 479px) {
+
+  .login-page .tagline {
+    font-size: 0.6rem;
+
+    letter-spacing: 0.14em;
+
+    gap: 0.5rem 0.7rem;
+
+    flex-wrap: nowrap;
+  }
+
+  .login-page .tagline li {
+    gap: 0.7rem;
+  }
+}
+
+/* 21. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .login-page .m-float,
+  .login-page .orb,
+  .login-page .orb > span,
+  .login-page .tile {
+    animation: none;
+  }
+
+  .login-page .orb {
+    transform: translateX(
+      calc(var(--rx) * -0.6cqw)
+    );
+  }
+
+  .login-page .flip {
+    transition: none;
+  }
+
+  .login-page .hl__line,
+  .login-page .hl__line.is-prev {
+    transform: none;
+  }
+}

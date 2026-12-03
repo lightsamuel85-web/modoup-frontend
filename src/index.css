@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+
+  --page-bg: #f7f8fc;
+  --card-bg: #ffffff;
+  --text-main: #101525;
+  --text-muted: #515b78;
+  --border-color: #dce0ed;
+  --soft-bg: #e9edff;
+  --input-bg: #ffffff;
+  --sidebar-bg: #061638;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page-bg: #10162c;
+  --card-bg: #1b2542;
+  --text-main: #ffffff;
+  --text-muted: #c0c9df;
+  --border-color: #34415f;
+  --soft-bg: #293657;
+  --input-bg: #293657;
+  --sidebar-bg: #080f22;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--page-bg);
+  color: var(--text-main);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.dashboard,
+.main-content,
+.settings-page {
+  background: var(--page-bg);
+  color: var(--text-main);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* SHARED CARDS */
+
+.welcome-card,
+.journey-card,
+.quick-card,
+.recommended-card,
+.ranking-card,
+.placeholder-page,
+.account-card,
+.preferences-card,
+.quick-access-card,
+.about-card {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+/* SHARED TEXT */
+
+.settings-page h1,
+.settings-page h2,
+.settings-page h3,
+.settings-page p,
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content p,
+.main-content span {
+  color: inherit;
+}
+
+.settings-page p,
+.main-content .welcome-card p,
+.main-content .journey-card p {
+  color: var(--text-muted);
+}
+
+/* INPUTS */
+
+.search-input,
+.preference-row select {
+  background: var(--input-bg);
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+/* KEEP SIDEBAR TEXT WHITE */
+
+.sidebar,
+.sidebar h2,
+.sidebar span,
+.sidebar .nav-item {
+  color: white;
+}
+
+/* KEEP COLOURED BUTTONS WHITE */
+
+.gradient-btn,
+.signin-btn,
+.lesson-card button,
+.theme-buttons button.selected {
+  color: white;
+}
