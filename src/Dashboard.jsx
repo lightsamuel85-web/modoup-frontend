@@ -2,10 +2,10 @@
 import React, { useState, useEffect } from "react";
 import "./Dashboard.css";
 
-import Realms from "./Realms";
+import Realms from "./Realm";
 import Lessons from "./Lessons";
 import Settings from "./Settings";
-import Community from "./Community";
+import Leaderboard from "./Leaderboard";
 
 import { authClient } from "./api";
 
@@ -44,7 +44,7 @@ function Dashboard({ onLogout }) {
     { name: "Home", icon: "⌂" },
     { name: "Realms", icon: "◇" },
     { name: "Lessons", icon: "📚" },
-    { name: "Community", icon: "♧" },
+    { name: "Leaderboard", icon: "📈" },
     { name: "Settings", icon: "⚙" }
   ];
 
@@ -255,8 +255,8 @@ function Dashboard({ onLogout }) {
       case "Lessons":
         return <Lessons />;
 
-      case "Community":
-        return <Community />;
+      case "Leaderboard":
+        return <Leaderboard />;
 
       case "Settings":
       case "Appearance":

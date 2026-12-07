@@ -1,0 +1,328 @@
+.leaderboard-page,
+.leaderboard-page * {
+  box-sizing: border-box;
+}
+
+.leaderboard-page {
+  width: 100%;
+  max-width: 100%;
+  min-height: 80vh;
+  padding: 25px;
+  overflow-x: clip;
+  background: var(--page-bg, #ffffff);
+  color: var(--text-main, #000000);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.leaderboard-header h1 {
+  font-size: clamp(24px, 4vw, 32px);
+  margin-bottom: 8px;
+  color: var(--text-main, #000000);
+}
+
+.leaderboard-header p {
+  font-size: 15px;
+  color: var(--text-muted, #555555);
+  max-width: 640px;
+}
+
+.timeframe-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 6px;
+  background: var(--soft-bg, #f4f5fa);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #e0e3ef);
+}
+
+.timeframe-btn {
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-main, #000000);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.timeframe-btn.active {
+  background: #6c47ff !important;
+  color: #ffffff !important;
+}
+
+/* YOUR LEARNING RANK BANNER */
+.my-rank-banner {
+  background: var(--card-bg, #ffffff);
+  border: 1px solid #6c47ff;
+  border-radius: 20px;
+  padding: 20px 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 20px rgba(108, 71, 255, 0.08);
+}
+
+.my-rank-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #6c47ff;
+  color: #ffffff !important;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.my-rank-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rank-stat-box {
+  min-width: 0;
+  background: var(--soft-bg, #f8f9fc);
+  border: 1px solid var(--border-color, #e6e9f2);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-label {
+  font-size: 12.5px;
+  color: var(--text-muted, #555555);
+}
+
+.stat-value {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-main, #000000);
+  overflow-wrap: anywhere;
+}
+
+.my-rank-goal {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-color, #eaecf4);
+  font-size: 14px;
+  color: var(--text-muted, #444444);
+}
+
+/* FILTERS & SEARCH */
+.leaderboard-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.leaderboard-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-pill {
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, #d8def0);
+  background: var(--card-bg, #ffffff);
+  color: var(--text-main, #000000);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  border-color: #6c47ff;
+}
+
+.filter-pill.active {
+  background: #6c47ff !important;
+  border-color: #6c47ff !important;
+  color: #ffffff !important;
+}
+
+.leaderboard-search {
+  flex: 1 1 220px;
+  max-width: 340px;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color, #d8def0);
+  background: var(--input-bg, var(--card-bg, #ffffff));
+  color: var(--text-main, #000000);
+  font-size: 14px;
+}
+
+/* TABLE CARD */
+.leaderboard-card {
+  min-width: 0;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e0e3ef);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.leaderboard-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.leaderboard-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color, #eaecf4);
+  font-size: 14.5px;
+}
+
+.leaderboard-table th {
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted, #555555);
+}
+
+.leaderboard-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.current-user-row {
+  background: rgba(108, 71, 255, 0.14);
+}
+
+.rank-cell {
+  font-weight: 700;
+  width: 70px;
+}
+
+.learner-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.learner-avatar {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 50%;
+  background: #6c47ff;
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.you-badge {
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #6c47ff;
+  color: #ffffff !important;
+}
+
+.xp-cell {
+  font-weight: 700;
+  color: #7c5cff !important;
+  white-space: nowrap;
+}
+
+.empty-state-cell {
+  text-align: center;
+  padding: 28px !important;
+  color: var(--text-muted, #555555);
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .leaderboard-page {
+  background: #000000;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .my-rank-banner,
+html[data-theme="dark"] .leaderboard-card,
+html[data-theme="dark"] .filter-pill,
+html[data-theme="dark"] .leaderboard-search {
+  background: #0d0d0d;
+  border-color: #2c2c2c;
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .my-rank-banner {
+  border-color: #6c47ff;
+}
+
+html[data-theme="dark"] .rank-stat-box,
+html[data-theme="dark"] .timeframe-group {
+  background: #141414;
+  border-color: #2c2c2c;
+}
+
+@media (max-width: 900px) {
+  .my-rank-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .leaderboard-page {
+    padding: 12px;
+  }
+
+  .leaderboard-header h1 {
+    font-size: 24px;
+  }
+
+  .my-rank-banner,
+  .leaderboard-card {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .my-rank-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .leaderboard-search {
+    max-width: 100%;
+    flex-basis: 100%;
+  }
+
+  .leaderboard-table th,
+  .leaderboard-table td {
+    padding: 11px 12px;
+    font-size: 13.5px;
+  }
+}

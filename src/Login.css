@@ -125,6 +125,7 @@
 
 .login-page .hero {
   display: flex;
+  margin-left:40px;
   flex-direction: column;
   min-width: 0;
   text-align: center;
